@@ -4,27 +4,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Business Card</title>
+    <meta name="description" content="Digital business card for Woraphon Tontaweewong (Jack) — Data Scientist & ML Engineer.">
+    <title>Woraphon Tontaweewong (Jack) — Business Card</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='15' fill='%23f8f7f4'%3Ej%3Ctspan fill='%23fb4976'%3Eg%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+    <!-- Prevent theme flash on load -->
+    <script>
+        (function () {
+            try {
+                const stored = localStorage.getItem('jackgu-theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (stored === 'dark' || (!stored && prefersDark)) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="card_styles.css">
 </head>
 
 <body>
-    <div class="card">
-        <div class="profile-picture">
-            <img src="Jack Profile cropped.jpeg" alt="Profile Picture">
-        </div>
-        <div class="details">
-            <h1>Woraphon Tontaweewong (Jack)</h1>
-            <h2>Data Scientist</h2>
-            <p>089 500 1300</p>
-            <p><a href="https://jackgu.dev" target="_blank" class="mono-text">jackgu.dev</a></p>
-        </div>
-        <div class="qr-code" <div class="qr-code">
-            <img src="QR_jackgudev.png" alt="QR Code">
+    <main class="card-stage">
+        <a href="index.html" class="back-link" id="card-back-home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+            </svg>
+            Back to jackgu.dev
+        </a>
 
-        </div>
-    </div>
-    </div>
+        <article class="card" aria-label="Digital Business Card">
+            <div class="card-header">
+                <div class="profile-picture">
+                    <img src="Jack Profile cropped.jpeg" alt="Woraphon Tontaweewong profile photo" width="96"
+                        height="96">
+                </div>
+                <span class="brand-pill">jack<span class="highlight">gu</span>.dev</span>
+            </div>
+
+            <div class="details">
+                <h1>Woraphon Tontaweewong (Jack)</h1>
+                <p class="role">Data Scientist · ML Engineer</p>
+
+                <ul class="contact-rows">
+                    <li>
+                        <span class="label">Phone</span>
+                        <a href="tel:+66895001300" class="value mono-text" id="card-phone">089 500 1300</a>
+                    </li>
+                    <li>
+                        <span class="label">Web</span>
+                        <a href="https://jackgu.dev" target="_blank" rel="noopener noreferrer"
+                            class="value mono-text accent-link" id="card-website">jackgu.dev ↗</a>
+                    </li>
+                    <li>
+                        <span class="label">Email</span>
+                        <a href="mailto:jack.woraphon.t@gmail.com" class="value mono-text"
+                            id="card-email">jack.woraphon.t@gmail.com</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="qr-section">
+                <div class="qr-frame">
+                    <img src="QR_jackgudev.png" alt="QR Code linking to jackgu.dev" width="180" height="180">
+                </div>
+                <p class="qr-hint">Scan to open jackgu.dev</p>
+            </div>
+        </article>
+    </main>
 </body>
 
 </html>
