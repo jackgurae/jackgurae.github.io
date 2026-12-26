@@ -88,6 +88,7 @@ html {
   scroll-padding-top: calc(var(--nav-height) + 28px);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 body {
@@ -98,7 +99,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
   position: relative;
 }
@@ -1063,19 +1064,40 @@ a.credential-card:hover .credential-title {
 
 @media (max-width: 560px) {
   .container {
-    padding: 0 18px;
+    padding: 0 16px;
+  }
+
+  .nav-inner {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    font-size: 0.82rem;
+    padding: 5px 9px;
+    flex-shrink: 0;
+  }
+
+  .nav-group {
+    gap: 10px;
+    min-width: 0;
   }
 
   .nav-links {
-    gap: 14px;
+    gap: 10px;
   }
 
   .nav-links a {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
   }
 
   .nav-links li:first-child {
     display: none;
+  }
+
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
   }
 
   .hero-actions {

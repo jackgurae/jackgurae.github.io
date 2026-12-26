@@ -38,15 +38,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 typingText.textContent = currentWord.slice(0, charIndex);
             }
 
-            let delay = isDeleting ? 32 : 58;
+            let delay = isDeleting ? 24 : 48;
 
             if (!isDeleting && charIndex === currentWord.length) {
                 isDeleting = true;
-                delay = 2100;
+                delay = 950;
             } else if (isDeleting && charIndex === 0) {
                 isDeleting = false;
                 wordIndex = (wordIndex + 1) % words.length;
-                delay = 320;
+                delay = 180;
             }
 
             setTimeout(tick, delay);
@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => {
             isDeleting = true;
             tick();
-        }, 2000);
+        }, 1000);
     }
 
     /* ----------------------------------------------------------------------
